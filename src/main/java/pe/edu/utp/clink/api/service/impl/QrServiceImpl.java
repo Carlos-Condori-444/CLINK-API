@@ -31,7 +31,7 @@ import java.util.stream.Collectors;
 public class QrServiceImpl implements QrService {
 
     @Value("${app.public-base-url}")
-    private String publicBaseUrl = "http://localhost:8080";
+    private String publicBaseUrl = "https://clink-api-r7ry.onrender.com";
 
     private final QrRepository qrRepository;
     private final EnlaceRepository enlaceRepository;

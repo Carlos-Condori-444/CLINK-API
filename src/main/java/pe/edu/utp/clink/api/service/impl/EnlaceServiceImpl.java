@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 public class EnlaceServiceImpl implements EnlaceService {
 
     @Value("${app.public-base-url}")
-    private String publicBaseUrl = "http://localhost:8080";
+    private String publicBaseUrl = "https://clink-api-r7ry.onrender.com";
     private static final long MESES_EXPIRACION_FREE = 2;
 
     private final EnlaceRepository enlaceRepository;
