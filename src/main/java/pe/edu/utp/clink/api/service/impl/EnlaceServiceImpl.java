@@ -23,7 +23,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class EnlaceServiceImpl implements EnlaceService {
 
-    private static final String URL_BASE = "https://clink.pe/";
+    //private static final String URL_BASE = "https://clink.pe/";
+    private static final String URL_BASE = "http://localhost:8080/r/";
     private static final long MESES_EXPIRACION_FREE = 2;
 
     private final EnlaceRepository enlaceRepository;
