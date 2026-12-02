@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: clink-api
+    runtime: docker
+    plan: free
+    region: oregon
+    branch: main
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
+      - key: DB_HOST
+        fromDatabase:
+          name: clink-db
+          property: host
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: clink-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: clink-db
+          property: password
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SPRING_JPA_SHOW_SQL
+        value: "false"
+
+databases:
+  - name: clink-db
+    databaseName: clink_db
+    plan: free
+    region: oregon
+    ipAllowList: []

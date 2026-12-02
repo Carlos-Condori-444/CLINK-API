@@ -5,6 +5,7 @@ import com.google.zxing.client.j2se.MatrixToImageWriter;
 import com.google.zxing.common.BitMatrix;
 import com.google.zxing.qrcode.QRCodeWriter;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pe.edu.utp.clink.api.dto.request.QrRequest;
@@ -29,7 +30,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class QrServiceImpl implements QrService {
 
-    private static final String URL_BASE = "https://clink.pe/qr/";
+    @Value("${app.public-base-url}")
+    private String publicBaseUrl = "http://localhost:8080";
 
     private final QrRepository qrRepository;
     private final EnlaceRepository enlaceRepository;
@@ -90,7 +92,7 @@ public class QrServiceImpl implements QrService {
         Qr guardado = qrRepository.save(qr);
 
         // Generar imagen QR en base64 (con la URL pública de redirección)
-        String urlPublica = URL_BASE + codigo;
+        String urlPublica = publicBaseUrl + "/qr/" + codigo;
         String imagenBase64 = generarImagenQrBase64(urlPublica);
 
         return mapToResponse(guardado, imagenBase64);
@@ -100,7 +102,7 @@ public class QrServiceImpl implements QrService {
     public List<QrResponse> listar(Long usuarioId) {
         return qrRepository.findByUsuarioId(usuarioId)
                 .stream()
-                .map(q -> mapToResponse(q, generarImagenQrBase64(URL_BASE + q.getCodigo())))
+                .map(q -> mapToResponse(q, generarImagenQrBase64(publicBaseUrl + "/qr/" + q.getCodigo())))
                 .collect(Collectors.toList());
     }
 
@@ -111,7 +113,7 @@ public class QrServiceImpl implements QrService {
         if (!qr.getUsuario().getId().equals(usuarioId)) {
             throw new BusinessException("No tienes permiso sobre este QR");
         }
-        return mapToResponse(qr, generarImagenQrBase64(URL_BASE + qr.getCodigo()));
+        return mapToResponse(qr, generarImagenQrBase64(publicBaseUrl + "/qr/" + qr.getCodigo()));
     }
 
     @Override
@@ -121,7 +123,7 @@ public class QrServiceImpl implements QrService {
         if (!qr.getUsuario().getId().equals(usuarioId)) {
             throw new BusinessException("No tienes permiso sobre este QR");
         }
-        return generarImagenQrBytes(URL_BASE + qr.getCodigo());
+        return generarImagenQrBytes(publicBaseUrl + "/qr/" + qr.getCodigo());
     }
 
     @Override

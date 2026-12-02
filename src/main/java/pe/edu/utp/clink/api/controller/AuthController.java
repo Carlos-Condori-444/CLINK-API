@@ -6,6 +6,8 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import pe.edu.utp.clink.api.security.UsuarioDetails;
 import org.springframework.web.bind.annotation.*;
 import pe.edu.utp.clink.api.dto.request.LoginRequest;
 import pe.edu.utp.clink.api.dto.request.RegistroRequest;
@@ -38,7 +40,11 @@ public class AuthController {
     @GetMapping("/perfil/{id}")
     @Operation(summary = "Obtener perfil de usuario",
             description = "Devuelve datos del usuario y consumo de su plan.")
-    public ResponseEntity<UsuarioResponse> perfil(@PathVariable Long id) {
+    public ResponseEntity<UsuarioResponse> perfil(@PathVariable Long id, @AuthenticationPrincipal UsuarioDetails principal) {
+        var usuario = principal.getUsuario();
+        if (!id.equals(usuario.getId()) && !"ADMIN".equals(usuario.getRol())) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
         return ResponseEntity.ok(authService.obtenerPerfil(id));
     }
 }

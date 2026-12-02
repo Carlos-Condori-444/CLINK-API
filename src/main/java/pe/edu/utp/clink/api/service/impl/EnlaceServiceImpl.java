@@ -1,6 +1,7 @@
 package pe.edu.utp.clink.api.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import pe.edu.utp.clink.api.dto.request.EnlaceRequest;
@@ -23,8 +24,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class EnlaceServiceImpl implements EnlaceService {
 
-    //private static final String URL_BASE = "https://clink.pe/";
-    private static final String URL_BASE = "http://localhost:8080/r/";
+    @Value("${app.public-base-url}")
+    private String publicBaseUrl = "http://localhost:8080";
     private static final long MESES_EXPIRACION_FREE = 2;
 
     private final EnlaceRepository enlaceRepository;
@@ -58,7 +59,7 @@ public class EnlaceServiceImpl implements EnlaceService {
 
         Enlace enlace = Enlace.builder()
                 .urlOriginal(request.getUrlOriginal())
-                .urlCorta(URL_BASE + aliasFinal)
+                .urlCorta(publicBaseUrl + "/r/" + aliasFinal)
                 .codigo(codigo)
                 .alias(request.getAlias())
                 .nombrePersonal(request.getNombrePersonal())

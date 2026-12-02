@@ -43,7 +43,7 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(corsConfigurationSource))
                 .authorizeHttpRequests(auth -> auth
                         // ===== PÚBLICOS =====
-                        .requestMatchers("/api/v1/auth/**").permitAll()   // registro y login
+                        .requestMatchers("/actuator/health", "/api/v1/auth/registro", "/api/v1/auth/login").permitAll()   // registro y login
                         .requestMatchers("/r/**", "/qr/**").permitAll()          // redirección pública
                         .requestMatchers(
                                 "/swagger-ui/**",
